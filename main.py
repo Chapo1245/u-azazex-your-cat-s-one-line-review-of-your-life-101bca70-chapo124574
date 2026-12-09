@@ -1,25 +1,21 @@
 """Your Cat's One-Line Review of Your Life Choices.
 
-Writes exactly one line -- the review a cat would write about its
-human's life choices -- to /output/entry.txt.
-
-Deterministic: the line is a constant, so every run writes the
-same bytes. Standard library only.
-
-Gate: the file holds one line of 1-199 characters, UTF-8, not
-only white space -- the line below is 97 characters.
+Writes one line -- the review a cat would write about its human's
+life choices -- to /output/entry.txt. Deterministic: the same bytes
+on every run. Standard library only.
 """
 
 from pathlib import Path
 
-LINE = "He spent his rent money on my vet bill. Five stars. No landlord ever opened a tin of tuna for me."
+LINE = "He sold his car for my salmon. Three stars. I miss the car. It had a warm hood and never asked for cuddles."
+# 107 characters, one line, inside the 1-199 gate.
 
-OUTPUT = Path("/output/entry.txt")
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(LINE + "\n", encoding="utf-8")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(LINE, encoding="utf-8")
 
 
 if __name__ == "__main__":
